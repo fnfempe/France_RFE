@@ -2294,11 +2294,11 @@
    <!--PATTERN BR-FR-16BR-FR-16 — Vérification des taux de TVA autorisés (BT-96, BT-103, BT-119, BT-152)-->
    <svrl:text xmlns:svrl="http://purl.oclc.org/dsdl/svrl">BR-FR-16 — Vérification des taux de TVA autorisés (BT-96, BT-103, BT-119, BT-152)</svrl:text>
    <!--RULE -->
-   <xsl:template match="cac:AllowanceCharge/cac:TaxCategory"
+   <xsl:template match="cac:AllowanceCharge[cbc:ChargeIndicator = 'false']/cac:TaxCategory"
                  priority="1003"
                  mode="M37">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="cac:AllowanceCharge/cac:TaxCategory"/>
+                       context="cac:AllowanceCharge[cbc:ChargeIndicator = 'false']/cac:TaxCategory"/>
       <xsl:variable name="vatRate" select="cbc:Percent"/>
       <!--ASSERT -->
       <xsl:choose>
@@ -2322,11 +2322,11 @@
       <xsl:apply-templates select="*" mode="M37"/>
    </xsl:template>
    <!--RULE -->
-   <xsl:template match="cac:AllowanceCharge/cac:TaxCategory"
+   <xsl:template match="cac:AllowanceCharge[cbc:ChargeIndicator = 'true']/cac:TaxCategory"
                  priority="1002"
                  mode="M37">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="cac:AllowanceCharge/cac:TaxCategory"/>
+                       context="cac:AllowanceCharge[cbc:ChargeIndicator = 'true']/cac:TaxCategory"/>
       <xsl:variable name="vatRate" select="cbc:Percent"/>
       <!--ASSERT -->
       <xsl:choose>
@@ -4605,9 +4605,9 @@
       <xsl:apply-templates select="*" mode="M63"/>
    </xsl:template>
    <!--RULE -->
-   <xsl:template match="cac:TaxTotal/cbc:TaxAmount" priority="1010" mode="M63">
+   <xsl:template match="cac:TaxTotal/cbc:TaxAmount[not(@currencyID = ../../cbc:TaxCurrencyCode) or @currencyID = ../../cbc:DocumentCurrencyCode]" priority="1010" mode="M63">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="cac:TaxTotal/cbc:TaxAmount"/>
+                       context="cac:TaxTotal/cbc:TaxAmount[not(@currencyID = ../../cbc:TaxCurrencyCode) or @currencyID = ../../cbc:DocumentCurrencyCode]"/>
       <xsl:variable name="amount" select="normalize-space(.)"/>
       <!--ASSERT -->
       <xsl:choose>
@@ -4631,9 +4631,9 @@
       <xsl:apply-templates select="*" mode="M63"/>
    </xsl:template>
    <!--RULE -->
-   <xsl:template match="cac:TaxTotal/cbc:TaxAmount" priority="1009" mode="M63">
+   <xsl:template match="cac:TaxTotal/cbc:TaxAmount[@currencyID = ../../cbc:TaxCurrencyCode and not(@currencyID = ../../cbc:DocumentCurrencyCode)]" priority="1009" mode="M63">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="cac:TaxTotal/cbc:TaxAmount"/>
+                       context="cac:TaxTotal/cbc:TaxAmount[@currencyID = ../../cbc:TaxCurrencyCode and not(@currencyID = ../../cbc:DocumentCurrencyCode)]"/>
       <xsl:variable name="amount" select="normalize-space(.)"/>
       <!--ASSERT -->
       <xsl:choose>

@@ -1382,11 +1382,11 @@
       <let name="amount" value="normalize-space(.)"/>
       <assert flag="fatal" id="BR-FR-DEC-01_BT-109" test="custom:is-valid-decimal-19-2(normalize-space(.))">BR-FR-DEC-01/BT-109 : Le montant « &lt;value-of select="."/&gt; » est invalide. Il doit comporter au plus 2 décimales, être exprimé avec un point comme séparateur, et ne pas dépasser 19 caractères (hors séparateur). Le signe « - » est autorisé. Veuillez corriger ce montant.</assert></rule>
     <!-- BT-110 -->
-    <rule context="/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount">
+    <rule context="/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount[not(@currencyID = ../../ram:TaxCurrencyCode) or @currencyID = ../../ram:InvoiceCurrencyCode]">
       <let name="amount" value="normalize-space(.)"/>
       <assert flag="fatal" id="BR-FR-DEC-01_BT-110" test="custom:is-valid-decimal-19-2(normalize-space(.))">BR-FR-DEC-01/BT-110 : Le montant « &lt;value-of select="."/&gt; » est invalide. Il doit comporter au plus 2 décimales, être exprimé avec un point comme séparateur, et ne pas dépasser 19 caractères (hors séparateur). Le signe « - » est autorisé. Veuillez corriger ce montant.</assert></rule>
     <!-- BT-111 -->
-    <rule context="/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount">
+    <rule context="/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount[@currencyID = ../../ram:TaxCurrencyCode and not(@currencyID = ../../ram:InvoiceCurrencyCode)]">
       <let name="amount" value="normalize-space(.)"/>
       <assert flag="fatal" id="BR-FR-DEC-01_BT-111" test="custom:is-valid-decimal-19-2(normalize-space(.))">BR-FR-DEC-01/BT-111 : Le montant « &lt;value-of select="."/&gt; » est invalide. Il doit comporter au plus 2 décimales, être exprimé avec un point comme séparateur, et ne pas dépasser 19 caractères (hors séparateur). Le signe « - » est autorisé. Veuillez corriger ce montant.</assert></rule>
     <!-- BT-112 -->

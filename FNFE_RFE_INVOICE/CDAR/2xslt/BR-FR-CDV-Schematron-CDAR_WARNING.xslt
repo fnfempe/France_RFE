@@ -810,7 +810,7 @@
    <svrl:text xmlns:svrl="http://purl.oclc.org/dsdl/svrl">BR-FR-CDV-07 — Validation conditionnelle de MDT-38 selon MDT-77</svrl:text>
    <!--RULE -->
    <xsl:template match="rsm:ExchangedDocument/ram:IssuerTradeParty"
-                 priority="1001"
+                 priority="1000"
                  mode="M30">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="rsm:ExchangedDocument/ram:IssuerTradeParty"/>
@@ -832,20 +832,12 @@
             </svrl:failed-assert>
          </xsl:otherwise>
       </xsl:choose>
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M30"/>
-   </xsl:template>
-   <!--RULE -->
-   <xsl:template match="rsm:ExchangedDocument/ram:IssuerTradeParty"
-                 priority="1000"
-                 mode="M30">
-      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="rsm:ExchangedDocument/ram:IssuerTradeParty"/>
       <!--ASSERT -->
       <xsl:choose>
-         <xsl:when test="(../../rsm:AcknowledgementDocument/ram:TypeCode != '305' or count(../ram:RecipientTradeParty/ram:RoleCode='DFH') ge 0) or not(ram:GlobalID)"/>
+         <xsl:when test="(../../rsm:AcknowledgementDocument/ram:TypeCode != '305' or count(../ram:RecipientTradeParty[ram:RoleCode='DFH']) gt 0) or not(ram:GlobalID)"/>
          <xsl:otherwise>
             <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="(../../rsm:AcknowledgementDocument/ram:TypeCode != '305' or count(../ram:RecipientTradeParty/ram:RoleCode='DFH') ge 0) or not(ram:GlobalID)">
+                                test="(../../rsm:AcknowledgementDocument/ram:TypeCode != '305' or count(../ram:RecipientTradeParty[ram:RoleCode='DFH']) gt 0) or not(ram:GlobalID)">
                <xsl:attribute name="id">BR-FR-CDV-07_MDT-38_no</xsl:attribute>
                <xsl:attribute name="flag">warning</xsl:attribute>
                <xsl:attribute name="location">

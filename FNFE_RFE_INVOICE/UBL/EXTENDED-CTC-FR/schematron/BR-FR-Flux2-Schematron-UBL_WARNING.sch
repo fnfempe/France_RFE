@@ -642,7 +642,7 @@
     <title>BR-FR-16 — Vérification des taux de TVA autorisés (BT-96, BT-103, BT-119, BT-152)</title>
     
     <!-- BT-96 -->
-    <rule context="cac:AllowanceCharge/cac:TaxCategory">
+    <rule context="cac:AllowanceCharge[cbc:ChargeIndicator = 'false']/cac:TaxCategory">
       <let name="vatRate" value="cbc:Percent"/>
       <assert test="not($vatRate) or custom:is-valid-vat-rate($vatRate)" flag="warning" id="BR-FR-16_BT-96">
         [BR-FR-16/BT-96] : Le taux de TVA (cbc:Percent) doit être exprimé en pourcentage sans symbole « % » et faire partie des valeurs autorisées. Taux fourni : "<value-of select='$vatRate'/>".
@@ -650,7 +650,7 @@
     </rule>
     
     <!-- BT-103 -->
-    <rule context="cac:AllowanceCharge/cac:TaxCategory">
+    <rule context="cac:AllowanceCharge[cbc:ChargeIndicator = 'true']/cac:TaxCategory">
       <let name="vatRate" value="cbc:Percent"/>
       <assert test="not($vatRate) or custom:is-valid-vat-rate($vatRate)" flag="warning" id="BR-FR-16_BT-103">
         [BR-FR-16/BT-103] : Le taux de TVA (cbc:Percent) doit être exprimé en pourcentage sans symbole « % » et faire partie des valeurs autorisées. Taux fourni : "<value-of select='$vatRate'/>".
@@ -1426,7 +1426,7 @@
     </rule>
     
     <!-- BT-110 -->
-    <rule context="cac:TaxTotal/cbc:TaxAmount">
+    <rule context="cac:TaxTotal/cbc:TaxAmount[not(@currencyID = ../../cbc:TaxCurrencyCode) or @currencyID = ../../cbc:DocumentCurrencyCode]">
       <let name="amount" value="normalize-space(.)"/>
       <assert flag="warning" test="custom:is-valid-decimal-19-2($amount)" id="BR-FR-DEC-01_BT-110">
         [BR-FR-DEC-01/BT-110] : Le montant « <value-of select="."/> » est invalide. Il doit comporter au plus 2 décimales, être exprimé avec un point comme séparateur, et ne pas dépasser 19 caractères (hors séparateur). Le signe « - » est autorisé. Veuillez corriger ce montant.
@@ -1434,7 +1434,7 @@
     </rule>
     
     <!-- BT-111 -->
-    <rule context="cac:TaxTotal/cbc:TaxAmount">
+    <rule context="cac:TaxTotal/cbc:TaxAmount[@currencyID = ../../cbc:TaxCurrencyCode and not(@currencyID = ../../cbc:DocumentCurrencyCode)]">
       <let name="amount" value="normalize-space(.)"/>
       <assert flag="warning" test="custom:is-valid-decimal-19-2($amount)" id="BR-FR-DEC-01_BT-111">
         [BR-FR-DEC-01/BT-111] : Le montant « <value-of select="."/> » est invalide. Il doit comporter au plus 2 décimales, être exprimé avec un point comme séparateur, et ne pas dépasser 19 caractères (hors séparateur). Le signe « - » est autorisé. Veuillez corriger ce montant.

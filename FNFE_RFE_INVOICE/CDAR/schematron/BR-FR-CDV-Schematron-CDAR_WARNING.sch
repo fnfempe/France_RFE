@@ -306,11 +306,8 @@
         [BR-FR-CDV-07/MDT-38] : Lorsque le rôle du partenaire commercial émetteur (MDT-77) est égal à "23", l'identifiant (MDT-38) doit être renseigné.
         Veuillez vous assurer que l'élément "ram:GlobalID" est présent dans "ram:IssuerTradeParty".
       </assert>
-    </rule>
-    
-    <rule context="rsm:ExchangedDocument/ram:IssuerTradeParty">
-      <!-- MDT-77 = 305 → MDT-38 ne doit pas être renseignée VCYS Correction ram:TypeCode -->
-      <assert test="(../../rsm:AcknowledgementDocument/ram:TypeCode != '305' or count(../ram:RecipientTradeParty/ram:RoleCode='DFH') ge 0) or not(ram:GlobalID)"
+    <!-- MDT-77 = 305 → MDT-38 ne doit pas être renseignée VCYS Correction ram:TypeCode -->
+      <assert test="(../../rsm:AcknowledgementDocument/ram:TypeCode != '305' or count(../ram:RecipientTradeParty[ram:RoleCode='DFH']) gt 0) or not(ram:GlobalID)"
         flag="warning"
         id="BR-FR-CDV-07_MDT-38_no">
         [BR-FR-CDV-07/MDT-38] : Lorsque le rôle du partenaire commercial émetteur (MDT-77) est égal à "305", l'identifiant (MDT-38) ne doit pas être renseigné.
